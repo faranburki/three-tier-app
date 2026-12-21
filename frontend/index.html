@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager - Three Tier App</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #eef2f7; margin: 0; padding: 40px; }
+    .card { max-width: 640px; margin: auto; background: #fff; border-radius: 10px; padding: 28px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }
+    h1 { margin: 0 0 4px; color: #1f3b63; font-size: 26px; }
+    #subtitle { color: #5a6b80; margin: 0 0 16px; }
+    #status { padding: 8px 12px; border-radius: 6px; background: #f3f4f6; margin-bottom: 18px; font-size: 14px; }
+    #status.ok { background: #e3f6e8; color: #1d6b34; }
+    #status.err { background: #fde8e8; color: #9b1c1c; }
+    form { display: flex; gap: 8px; margin-bottom: 18px; }
+    input { flex: 1; padding: 10px; border: 1px solid #c9d2dd; border-radius: 6px; font-size: 15px; }
+    button { padding: 10px 16px; border: 0; border-radius: 6px; background: #2563eb; color: #fff; cursor: pointer; }
+    ul { list-style: none; padding: 0; margin: 0; }
+    li { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid #eef0f3; }
+    li button { background: #dc2626; padding: 6px 10px; font-size: 13px; }
+    footer { margin-top: 18px; font-size: 12px; color: #8a96a6; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="heading">Task Manager - Faran Burki (FA23-BCS-057)</h1>
+    <p id="subtitle">Three-tier app: Nginx frontend, Node.js backend, PostgreSQL database</p>
+    <div id="status">Checking backend...</div>
+    <form id="task-form">
+      <input id="task-input" type="text" placeholder="Enter a new task" required>
+      <button id="add-btn" type="submit">Add Task</button>
+    </form>
+    <ul id="task-list"></ul>
+    <footer>DevOps and Cloud Computing Lab - Deployed with Docker Compose and Jenkins</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
