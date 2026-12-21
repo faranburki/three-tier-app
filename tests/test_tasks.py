@@ -1,10 +1,16 @@
 import time
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 
 def task_titles(driver):
-    return [li.text for li in driver.find_elements(By.CSS_SELECTOR, "#task-list .task-title")]
+    # Read all titles in one step in the browser, so a list rebuild
+    # between find and .text cannot cause a stale element error.
+    return driver.execute_script(
+        "return Array.from(document.querySelectorAll('#task-list .task-title'))"
+        ".map(e => e.textContent);"
+    )
 
 
 def add_task(driver, title):
@@ -26,9 +32,7 @@ def test_delete_task(driver, base_url):
     driver.get(base_url)
     title = f"Delete me {int(time.time())}"
     add_task(driver, title)
-    for li in driver.find_elements(By.CSS_SELECTOR, "#task-list .task-item"):
-        if li.find_element(By.CLASS_NAME, "task-title").text == title:
-            li.find_element(By.CLASS_NAME, "delete-btn").click()
-            break
+    xpath = f"//li[span[@class='task-title' and text()='{title}']]//button[@class='delete-btn']"
+    WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.XPATH, xpath))).click()
     WebDriverWait(driver, 10).until(lambda d: title not in task_titles(d))
     assert title not in task_titles(driver)
